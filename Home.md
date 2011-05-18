@@ -3,7 +3,7 @@
 *Coming Soon*
 
 * Intro
-  * What are IOC, Dependency Inversion, Dependency Injection, etc.?\
+  * What are IOC, Dependency Inversion, Dependency Injection, etc.?
   * Wire specs
   * Wired contexts
   * Component lifecycles
