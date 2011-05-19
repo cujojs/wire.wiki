@@ -9,6 +9,7 @@ Contents
   * [[Wire specs]]
   * [[Wired contexts|contexts]]
   * [[Component lifecycles]]
+  * [[References]]
   * Facets
 * Features
   * Component lifecycle management
