@@ -51,4 +51,4 @@ The second references the **messages** String (the first item in the wire spec):
 Wiring the spec
 ---------------
 
-When you feed a wire spec to wire.js, it will create a [[Context|Contexts]] containing fully realized versions of the components in the spec.  In the Hello Wire case, the [[Context|Contexts]] will contain the message String, an instance of the `HelloWired` object from the `hello-wired` AMD module, and an Array with one element--the `wire/dom` plugin AMD module.
+When you feed a wire spec to wire.js, it will create a [[Context|Contexts]] containing fully realized versions of the components in the spec.  In the Hello Wire case, the [[Context|Contexts]] will contain the message String, an *instance* of the `HelloWired` object from the `hello-wired` AMD module, and an Array with one element--the `wire/dom` plugin AMD module.
