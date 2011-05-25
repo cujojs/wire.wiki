@@ -4,7 +4,7 @@ Contents
 --------
 
 * Intro
-  * What are IOC, Dependency Inversion, Dependency Injection, etc.?
+  * [[What are IOC, Dependency Inversion, Dependency Injection, etc.?|IOC]]
 * Concepts
   * [[Wire specs]]
   * [[Wired contexts|contexts]]
