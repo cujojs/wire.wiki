@@ -11,15 +11,15 @@ If you write Javascript in a browser environment, you're already using one form 
 
 Take a simple *program*, like a shell script, that executes sequentially from beginning to end, maybe reading files, transforming the data, and then outputting the transformed data to stdout or another file.  This is the same as the concept of a "main()" in languages like C, C++, Java, etc.
 
-That's a traditional, or "normal" flow of control.  Your code is in control and makes decisions (e.g. via conditionals, loops, etc.) about what code to execute when.
+That's a traditional, or "normal", flow of control.  Your code is in control and makes decisions (e.g. via conditionals, loops, etc.) about what code to execute when.
 
 ### Inverted Control Example
 
-When you write Javascript in a browser, your code will typically be structured, at some level, as a set of callback functions attached to browser events.  You won't typically have a "main()", but rather, you rely on the browser to invoke your callback functions at the appropriate time.  The browser is in control, and makes decisions about when to give control back to your code by invoking your callback functions.  The browser may even decide *not* to call your callbacks at all, depending on the situation.
+When you write Javascript in a browser, your code will typically be structured, at some level, as a set of callback functions attached to browser events.  You won't have a "main()", in the traditional sense, but rather, you rely on the browser to invoke your callback functions at the appropriate time.  The browser is in control, and makes decisions about when to give control back to your code by invoking your callback functions.  The browser may even decide *not* to call your callbacks at all, depending on the situation.
 
 Timeouts and intervals are similar, in that the browser invokes timeout and interval callbacks as a part of the same main control loop as other event callbacks, and may delay their execution when necessary.
 
-In both event callbacks, and timeouts/intervals, the main control is of your "program" is inverted and resides with the browser.  Your "program", the higher-level application code is simply a collection of smaller chunks of code, callbacks, and the browser's lower-level main control loop drives the execution of your application.
+In both event callbacks, and timeouts/intervals, the main control is of your "program" is *inverted* and resides with the browser.  Your "program", the higher-level application code, is simply a collection of smaller chunks of code, callbacks, and the browser's lower-level main control loop drives the execution of your application.
 
 Now you might be asking yourself "If I'm already doing IOC, why do I need wire.js?".  The example above is just one form of IOC.  Wire.js provides another important kind of IOC: *Dependency Inversion*.
 
