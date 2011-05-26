@@ -15,15 +15,13 @@ That's a traditional, or "normal" flow of control.  Your code is in control and 
 
 ### Inverted Control Example
 
-When you write Javascript in a browser, your code will typically be structured, at some level, as a set of callback functions attached to browser events.  You won't typically have a "main()", but rather, you rely on the browser to invoke your callback functions at the appropriate time.
-
-The browser is in control, and makes decisions about when to give control back to your code by invoking your callback functions.  The browser may even decide *not* to call your callbacks at all, depending on the situation.
+When you write Javascript in a browser, your code will typically be structured, at some level, as a set of callback functions attached to browser events.  You won't typically have a "main()", but rather, you rely on the browser to invoke your callback functions at the appropriate time.  The browser is in control, and makes decisions about when to give control back to your code by invoking your callback functions.  The browser may even decide *not* to call your callbacks at all, depending on the situation.
 
 Timeouts and intervals are similar, in that the browser invokes timeout and interval callbacks as a part of the same main control loop as other event callbacks, and may delay their execution when necessary.
 
-The main control is of your "program" is inverted and resides with the browser.  Your "program" is simply a collection of smaller chunks of code, callbacks, and the browser's main control loop drives the execution of your software.
+In both event callbacks, and timeouts/intervals, the main control is of your "program" is inverted and resides with the browser.  Your "program", the higher-level application code is simply a collection of smaller chunks of code, callbacks, and the browser's lower-level main control loop drives the execution of your application.
 
-Now you might be asking yourself "If I'm already doing IOC, why do I need wire.js?".  The example above is just one form of IOC.  Wire.js provides another important kind of IOC: Dependency Inversion.
+Now you might be asking yourself "If I'm already doing IOC, why do I need wire.js?".  The example above is just one form of IOC.  Wire.js provides another important kind of IOC: *Dependency Inversion*.
 
 Dependency Inversion
 --------------------
@@ -32,9 +30,7 @@ Dependency Inversion
 
 So, the "inversion" in this case, refers to how components' dependencies are satisfied.
 
-This is probably a good time to go read [Martin Fowler's well known article on the subject](http://martinfowler.com/articles/injection.html "Inversion of Control Containers and the Dependency Injection pattern") for a more extensive explanation and examples.
-
-[Jim Weirich's presentation from OSCON 2005](http://onestepback.org/articles/depinj/index.html "OSCON 2005 - Dependency Injection - Cover") is also an excellent introduction to both Dependency Inversion and Dependency Injection, and well worth reading.
+This is probably a good time to go read [Martin Fowler's well known article on the subject](http://martinfowler.com/articles/injection.html "Inversion of Control Containers and the Dependency Injection pattern") for a more extensive explanation and examples.  [Jim Weirich's presentation from OSCON 2005](http://onestepback.org/articles/depinj/index.html "OSCON 2005 - Dependency Injection - Cover") is also an excellent introduction to both Dependency Inversion and Dependency Injection, and well worth reading.
 
 *As a side note*: The term IOC Container is usually a bit of a misnomer.  Most IOC Containers focus primarily on providing Dependency Inversion, and so a better name might be "Dependency Inversion Container".  Fowler mentions this as well.
 
@@ -46,7 +42,7 @@ Software is built on abstractions, and good abstractions have well-defined APIs.
 
 Consider [Dojo's dojo/store package](http://dojotoolkit.org/features/1.6/object-store "Dojo Object Stores - The Dojo Toolkit"), which provides several types of data stores:
 
-* JsonRest fetches data from REST endpoins
+* JsonRest fetches data from REST endpoints
 * Memory uses in-memory POJOs
 * Observable decorates a store to provide notifications to listeners
 * Cache decorates a store to provide basic caching
