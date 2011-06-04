@@ -1,4 +1,4 @@
-Wire.js is an Inversion of Control (IOC) Container for Javascript.  It takes a [[wiring spec|Wire specs]] as input, and [[creates, connects, manages, and destroys|Component lifecycles]] components in your application.  It can be used both at startup time to bootstrap an application, or at runtime to bring whole sections of an application into and out of existence as needed.
+Wire.js is an [[Inversion of Control|IOC]] (IOC) Container for Javascript.  It takes a [[wiring spec|Wire specs]] as input, and [[creates, connects, manages, and destroys|Component lifecycles]] components in your application.  It can be used both at startup time to bootstrap an application, or at runtime to bring whole sections of an application into and out of existence as needed.
 
 Contents
 --------
@@ -10,7 +10,8 @@ Contents
   * [[Wired contexts|contexts]]
   * [[Component lifecycles]]
   * [[References]]
-  * Facets
+  * [[Factories]]
+  * [[Facets]]
 * Features
   * Component lifecycle management
   * Dependency Inversion via constructor and setter Dependency Injection
