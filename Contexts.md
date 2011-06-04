@@ -28,6 +28,13 @@ require(['wire!hello-wired-spec'], function(wired) {
 });
 ```
 
+*More coming soon*
+
 ## Context hierarchy
 
+*Coming soon*
+
 ## The Root context
+
+
+*Coming soon*
