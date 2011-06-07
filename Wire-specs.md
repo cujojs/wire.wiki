@@ -30,9 +30,9 @@ Components
 
 This simple wire spec has three top-level components:
 
-* **message** - a String
-* **helloWired** - an AMD module with module id `hello-wired`. In this case the [module is a constructor function](https://github.com/briancavalier/hello-wire.js/blob/master/js/hello-wired.js), which wire.js will use to create an object instance.
-* **plugins** - an Array containing one AMD module to load.  This module happens to be a wire.js plugin for referencing DOM nodes--read more on referencing below and in the [[References]] section.
+* `message` - a String
+* `helloWired` - an AMD module with module id `hello-wired`. In this case the [module is a constructor function](https://github.com/briancavalier/hello-wire.js/blob/master/js/hello-wired.js), which wire.js will use to create an object instance.
+* `plugins` - an Array containing one AMD module to load.  This module happens to be a wire.js plugin for referencing DOM nodes--read more on referencing below and in the [[References]] section.
 
 References
 ----------
@@ -43,7 +43,7 @@ The wire spec also contains two [[references]] using [JSON Referencing](http://w
 { $ref: 'dom!hello' }
 ```
 
-The second references the **messages** String (the first item in the wire spec):
+The second references the `messages` String (the first item in the wire spec):
 ```javascript
 { $ref: 'message' }
 ```
