@@ -50,7 +50,8 @@ Any context can be used to create a child by calling `context.wire(childSpec)`. 
 // First, create the hello-wire context, same as above.
 require(['wire!hello-wired-spec'], function(context) {
 	console.log(context);
-	//...
+	
+	// Use the context to wire a child
 	context.wire({
 		// Child context 
 		anotherComponent: {
