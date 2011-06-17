@@ -4,11 +4,8 @@ Each component in a [[wire spec|wire specs]] has a well-defined lifecycle that i
 1. Configure
 1. Initialize
 1. Ready
+1. Destroy
 
 During the Create stage, a [[factory|factories]] creates the component instance.  Then, during each lifecycle stage (including Create), various [[facets]] will be applied to the instance.
 
-Additionally, when a context is destroyed by calling its `destroy()` method, the components will go through a final stage.
-
-1. Destroy
-
-During the Destroy phase, [[facets]] can also be applied, although typically these will be specialized facets that help clean up the component and its resources.
+When a context is destroyed by calling its `destroy()` method, the components will go through a final stage.  During the Destroy phase, [[facets]] can also be applied, although typically these will be specialized facets that help clean up the component and its resources.
