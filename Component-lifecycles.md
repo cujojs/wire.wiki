@@ -1,4 +1,4 @@
-Each component in a [[wire spec|wire specs]] will have a well-defined lifecycle that is managed by wire.js.  When wire.js process the spec to create a [[context|contexts]], the components in the spec will go through the following lifecycle stages:
+Each component in a [[wire spec|wire specs]] has a well-defined lifecycle that is managed by wire.js.  When wire.js processes the spec to create a [[context|contexts]], the components in the spec will go through the following lifecycle stages:
 
 1. Create
 1. Configure
