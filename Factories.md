@@ -132,7 +132,7 @@ It can be useful to have object literals in [[wire specs]] for various reasons, 
 ```javascript
 // An object literal can be declared directly in a wire spec
 myReferenceData: {
-	name: 'I\'m an object literal',
+	name: "I'm an object literal",
 	number: 10
 	// ... more properties here
 }
@@ -143,9 +143,9 @@ However, if your object literal has a property that is the name of a factory, wi
 ```javascript
 // An object literal can be declared directly in a wire spec
 myReferenceData: {
-	name: 'I\'m an object literal',
+	name: "I'm an object literal",
 	number: 10,
-	module: 'Bob\'s module'
+	module: "Bob's module"
 	// Oops, wire.js will try to use the module factory to load an AMD
 	// module with the id 'Bob\'s module'!
 }
@@ -158,11 +158,11 @@ To solve this, use the literal factory.  The result will be a component named `m
 myReferenceData: {
 	// Anything inside this literal will be used as-is
 	literal: {
-		name: 'I\'m an object literal',
+		name: "I'm an object literal",
 		number: 10,
 		// Using module here is ok, wire.js will not attempt to use
 		// the module factory.
-		module: 'Bob\'s module',
+		module: "Bob's module"
 		// This will also be used as-is.  The literal factory WILL NOT be
 		// invoked again.
 		literal: 'This is a literal string'
