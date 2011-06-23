@@ -1,12 +1,12 @@
 Factories are responsible for creating component instances.  Wire.js has several builtin factories, and plugins can provide additional factories that allow specialized creation of components, or allow you to create components the builtin factories can't already create. 
 
-## Builtin Factories
+# Builtin Factories
 
-### create
+## create
 
 The create factory loads an AMD module and uses it to create a component instance by calling the module either as a constructor using `new`, or as a regular function.
 
-**Full Syntax**
+### Full Syntax
 
 ```javascript
 myComponent: {	
@@ -25,7 +25,7 @@ myComponent: {
 }
 ```
 
-** Short Syntax**
+### Short Syntax
 ```javascript
 // This shorter syntax loads my/app/ModuleA and calls it with no args
 myComponent: {	
@@ -33,7 +33,7 @@ myComponent: {
 }
 ```
 
-**Notes**
+### Notes
 
 The create factory uses a set of simple heuristics to determine automatically whether to call the module as a constructor using `new`, or as a regular function.
 
@@ -63,22 +63,22 @@ define('my/app/ModuleWithConstructor', function() {
 });
 ```
 
-### module
+## module
 
 The module factory loads an AMD module, *but does not call it*.  The module is used directly as the component.
 
-**Syntax**
+### Syntax
 ```javascript
 myComponent: {	
 	module: 'my/app/ModuleA'
 }
 ```
 
-### prototype
+## prototype
 
 The prototype factory begets a new component from an existing component, using the Javascript prototype chain.  This is useful when you want to create several similar components.  You can create a base component, configure it, then beget several components from the base, and specialize their configuration as needed.
 
-**Syntax**
+### Syntax
 
 ```javascript
 // Create a component to use as a prototype.  See create factory above.
@@ -125,7 +125,7 @@ myComponent3: {
 }
 ```
 
-### literal
+## literal
 
 It can be useful to have object literals in [[wire specs]] for various reasons, such as reference data or common configuration shared between several components.  Most times, object literals can be declared directly:
 
