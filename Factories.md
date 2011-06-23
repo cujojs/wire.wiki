@@ -147,7 +147,7 @@ myReferenceData: {
 	number: 10,
 	module: "Bob's module"
 	// Oops, wire.js will try to use the module factory to load an AMD
-	// module with the id 'Bob\'s module'!
+	// module with the id "Bob's module"!
 }
 ```
 
