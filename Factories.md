@@ -18,9 +18,10 @@ myComponent: {
 		// If not supplied, module will be called with no args
 		args: [arg1, arg2, arg3...],
 	
-		// Optional: Force calling the module as a constructor using new.
-		// You won't need to use most of the time.  See Notes section below.
-		useNew: true, // or false
+		// Optional: You'll probably NEVER need this, srsly.
+		// Force calling the module as a constructor using new.
+		// See isConstructor Option Notes section below.
+		isConstructor: true, // or false
 	}
 }
 ```
@@ -33,7 +34,7 @@ myComponent: {
 }
 ```
 
-### Notes
+### isConstructor Option Notes
 
 The create factory uses a set of simple heuristics to determine automatically whether to call the module as a constructor using `new`, or as a regular function.
 
@@ -46,7 +47,7 @@ define('my/app/ModuleWithConstructor', function() {
 	// The create factory will guess incorrectly that this is a
 	// regular function, and will call it without using new.
 	//
-	// Specify useNew: true to ensure it is called as a constructor
+	// Specify isConstructor: true to ensure it is called as a constructor
 	//
 	function ThisIsAConstructor() {
 		this.name = "Bob";
@@ -54,7 +55,7 @@ define('my/app/ModuleWithConstructor', function() {
 	
 	//
 	// Defining an empty prototype or no prototype at all will have the
-	// same outcome.  In either case, useNew: true is the answer.
+	// same outcome.  In either case, isConstructor: true is the answer.
 	//
 	// ThisIsAConstructor.prototype = {};
 	//
