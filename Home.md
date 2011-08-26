@@ -29,7 +29,7 @@ Contents
   * wire/debug
   * wire/dom
   * wire/sizzle
-  * wire/aop
+  * [[wire/aop]]
 * **Dojo plugins**
   * wire/dojo/dom
   * wire/dojo/dijit
