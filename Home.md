@@ -23,5 +23,7 @@ Contents
   * As an AMD loader plugin
 * Plugins
   * What can they do?
+  * Creating a plugin
+    * [[Anatomy of a plugin|Plugin format]]
+    * [[Plugin API]]
   * Available plugins
-  * Plugin API
