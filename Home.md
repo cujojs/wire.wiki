@@ -23,7 +23,16 @@ Contents
   * As an AMD loader plugin
 * Plugins
   * What can they do?
-  * Creating a plugin
-    * [[Anatomy of a plugin|Plugin format]]
-    * [[Plugin API]]
-  * Available plugins
+  * [[Anatomy of a plugin|Plugin format]]
+  * [[Plugin API]]
+* Core plugins
+  * wire/debug
+  * wire/dom
+  * wire/sizzle
+  * wire/aop
+* Dojo plugins
+  * wire/dojo/dom
+  * wire/dojo/dijit
+  * wire/dojo/events
+  * wire/dojo/pubsub
+  * wire/dojo/store
