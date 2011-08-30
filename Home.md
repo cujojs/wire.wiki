@@ -26,7 +26,7 @@ Contents
   * [[Anatomy of a plugin|Plugin format]]
   * [[Plugin API]]
 * **Core plugins**
-  * wire/debug
+  * [[wire/debug]]
   * wire/dom
   * wire/sizzle
   * [[wire/aop]]
