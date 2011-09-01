@@ -71,6 +71,7 @@ Introductions
 
 Introductions allow you to mixin functionality to components in the wire spec.
 
+```javascript
 {
 	// Add the wire/aop plugin
 	plugins: [
@@ -94,6 +95,7 @@ Introductions allow you to mixin functionality to components in the wire spec.
 		// introduce: 'myMixin'
 	}
 }
+```
 
 *More coming soon*
 
