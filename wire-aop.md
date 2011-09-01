@@ -34,12 +34,66 @@ Decorators
 
 Decorators allow you to apply a standard decorator pattern explicitly to components in the wire spec.
 
+### Example
+
+```javascript
+{
+	// Add the wire/aop plugin
+	plugins: [
+		{ module: 'wire/aop' }
+	],
+	
+	// Create a decorator
+	// This should be a function that will decorate a component
+	myDecorator: { module: 'my/Decorator' },
+	
+	// Create a component
+	myComponent: {
+		// Create an instance of my/Component
+		create: 'my/Component',
+
+		// Explicitly decorate it with myDecorator
+		// myComponent will be passed as the first parameter to
+		// myDecorator.  Other args specified below will be the
+		// second, third, etc. parameters.
+		decorate: {
+			myDecorator: [/* other args to pass to decorator function */]
+		}
+	}
+
+}
+```
+
 *More coming soon*
 
 Introductions
 =============
 
 Introductions allow you to mixin functionality to components in the wire spec.
+
+{
+	// Add the wire/aop plugin
+	plugins: [
+		{ module: 'wire/aop' }
+	],
+
+	// Create the mixin
+	// This can be any object
+	myMixin: { module: 'my/Mixin' },
+	
+	// Create a component
+	myComponent: {
+		// Create an instance of my/Component
+		create: 'my/Component',
+
+		// Explicitly introduce myMixin into myComponent.
+		// All of myMixins properties will be added to myComponent.
+		introduce: ['myMixin' /*, ... other mixins ... */]
+
+		// Shorthand if you only have a single mixin:
+		// introduce: 'myMixin'
+	}
+}
 
 *More coming soon*
 
