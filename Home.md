@@ -27,7 +27,7 @@ Contents
   * [[Plugin API]]
 * **Core plugins**
   * [[wire/debug]]
-  * wire/dom
+  * [[wire/dom]]
   * wire/sizzle
   * [[wire/aop]]
 * **Dojo plugins**
