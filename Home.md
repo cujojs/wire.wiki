@@ -29,7 +29,7 @@ Contents
 * **Core plugins**
   * [[wire/debug]] - debugging your wire specs
   * [[wire/dom]] - DOM node injection and other DOM integration
-  * wire/sizzle - sizzle query integration
+  * [[wire/sizzle]] - sizzle query integration
   * [[wire/aop]] - decorators, mixins, and pointcut-based aspects and advice
 * **Dojo plugins**
   * [[wire/dojo/dom]] - dojo.query integration
