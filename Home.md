@@ -19,6 +19,7 @@ Contents
   * Connectors
   * Service locator pattern and reference resolution
 * **Using wire.js**
+  * AMD loader configuration
   * As a module
   * As an AMD loader plugin
 * **Plugins**
@@ -26,13 +27,14 @@ Contents
   * [[Anatomy of a plugin|Plugin format]]
   * [[Plugin API]]
 * **Core plugins**
-  * [[wire/debug]]
-  * [[wire/dom]]
-  * wire/sizzle
-  * [[wire/aop]]
+  * [[wire/debug]] - debugging your wire specs
+  * [[wire/dom]] - DOM node injection and other DOM integration
+  * wire/sizzle - sizzle query integration
+  * [[wire/aop]] - decorators, mixins, and pointcut-based aspects and advice
 * **Dojo plugins**
-  * wire/dojo/dom
-  * wire/dojo/dijit
-  * wire/dojo/events
-  * wire/dojo/pubsub
-  * wire/dojo/store
+  * [[wire/dojo/dom]] - dojo.query integration
+  * [[wire/dojo/dijit]] - dijit integration
+  * wire/dojo/events - dojo.connect integration
+  * wire/dojo/pubsub - dojo.publish/subscribe integration
+  * [[wire/dojo/store]] - dojo/store integration
+  * [[wire/dojo/data]] - dojo/data legacy datastore integration

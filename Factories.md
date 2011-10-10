@@ -75,6 +75,8 @@ myComponent: {
 }
 ```
 
+## wire
+
 ## prototype
 
 The prototype factory begets a new component from an existing component, using the Javascript prototype chain.  This is useful when you want to create several similar components.  You can create a base component, configure it, then beget several components from the base, and specialize their configuration as needed.
