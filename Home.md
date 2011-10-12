@@ -19,9 +19,11 @@ Contents
   * Connectors
   * Service locator pattern and reference resolution
 * **Using wire.js**
-  * AMD loader configuration
-  * As a module
-  * As an AMD loader plugin
+  * In an AMD environment
+    * AMD loader configuration
+    * As a module
+    * As an AMD loader plugin
+  * In a non-AMD environment
 * **Plugins**
   * What can they do?
   * [[Anatomy of a plugin|Plugin format]]
