@@ -1,7 +1,7 @@
 wire/dojo/dijit
 ---------------
 
-*More coming soon*
+The `wire/dojo/dijit` plugin provides integration with [Dijit](http://dojotoolkit.org/reference-guide/dijit/index.html).  It provides automatic lifecycle management for Dijits created using wire.js (see below for more information), a `placeAt` facet for placing wire.js-created Dijits into the page, and a reference resolver, similar to [dijit.byId](http://dojotoolkit.org/reference-guide/dijit/byId.html) for referencing Dijits created in the HTML page the `dojoType` and `data-dojo-type` HTML attributes. 
 
 Options
 =======
@@ -16,3 +16,23 @@ Options
 	theme: 'claro'
 }
 ```
+
+Dijit Themes
+============
+
+*More coming soon*
+
+Dijit Lifecycle Management
+==========================
+
+*More coming soon*
+
+dijit! References
+=================
+
+*More coming soon*
+
+placeAt
+=======
+
+*More coming soon*

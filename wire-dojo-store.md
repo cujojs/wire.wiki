@@ -41,7 +41,7 @@ Using the `query` option, you can query the REST endpoint and inject the results
 
 ### Notes on using wait: true
 
-**tl;dr** You should use `wait: true` whenever possible.
+**tl;dr** You should use `wait: false` whenever possible.
 
 Wiring is a typically highly asynchronous operation, and wire.js is very aggressive in getting as many asynchronous operations (for example: plugin and module loading, reference resolution, etc.) into flight as early as possible.  Then, as those operations complete, it finalizes components that depend on completed async operations.  When all components have been finalized, wiring is complete.
 
