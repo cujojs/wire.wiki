@@ -12,7 +12,8 @@ Options
 
 	// theme
 	// Set the current dijit theme for the page
-	// This will load the CSS and set the appropriate theme class on the body element
+	// This will load the CSS and set the appropriate theme class on
+	// the body element
 	theme: 'claro'
 }
 ```
@@ -20,7 +21,22 @@ Options
 Dijit Themes
 ============
 
-*More coming soon*
+The `wire/dojo/dijit` plugin can load and activate any of Dijit's builtin themes.  Simply set the `theme` option to the name of the theme.
+
+### Example
+
+```javascript
+{
+	module: 'wire/dojo/dijit'
+
+	// Set the current dijit theme to claro
+	// This will load the CSS and set the appropriate theme class on
+	// the body element
+	theme: 'claro'
+}
+```
+
+**Note:** wire.js relies on an AMD css! plugin, such as the [css! plugin](https://github.com/unscriptable/curl/blob/master/src/curl/plugin/css.js) from [curl.js](https://github.com/unscriptable/curl/), to load css.
 
 Dijit Lifecycle Management
 ==========================
