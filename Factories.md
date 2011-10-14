@@ -95,6 +95,7 @@ childContext: {
 		defer: false /* default */
 	}
 }
+```
 
 ### Short Syntax
 
