@@ -151,7 +151,87 @@ The child context will have a `destroy()` method that can be used to destroy the
 
 The `startPrefs` function can be called any number of times, and each time it will wire a new child context.
 
-*Examples coming soon*
+### defer Example
+
+This example uses the wire factory and `defer` option to configure a controller to show and hide the User Prefs area of a simple app.  This is based on the [Simple Notes Demo app from Dojoconf 2011](https://github.com/briancavalier/notes-demo-dojoconf-2011), and you may want to have a look at that after reading this section.
+
+First, let's create an AMD module for our controller.  Let's assume it's `_handlePrefsOptionSelected` method handles a button click or menu selection and needs to show a User Prefs view.
+
+```javascript
+define(/* 'my/Controller' */, [], function() {
+	
+	function noop() {} // do-nothing function, see below
+	
+	// Simple constructor
+	function MyController() {}
+	
+	MyController.prototype = {
+		
+		// Button or menu item handler that will be called when
+		// the user clicks or selects User Prefs.
+		_handlePrefsOptionSelected: function(e) {
+			
+			// Hang onto a this ref, since we'll be nesting functions
+			var self = this;
+			
+			// _showPrefs will have been injected, so we call it
+			// to wire the prefs context.  This can bring the entire
+			// prefs area of the app into existence.
+			self._showPrefs().then(function(prefsContext) {
+				
+				// And set our controller's _hidePrefs method
+				// to destroy the prefsContext, which will cleanup
+				// everything that was created when it was wired.
+				self._hidePrefs = function() {
+
+					// Reset _hidePrefs to a noop in case someone
+					// calls it.
+					self._hidePrefs = noop;
+					
+					// Destroy the prefsContext
+					prefsContext.destroy();					
+				}
+			});
+		},
+		
+		// Do-nothing show/hide methods initially
+		// _showPrefs will be overwritten with an injected wire function
+		// _hidePrefs is overridden with a function to destroy the
+		// wired prefs context
+		_showPrefs: noop,
+		_hidePrefs: noop,
+		
+		// ... Other controller methods, etc.
+	};
+	
+	return MyController;
+	
+});
+```
+
+Now, let's create a [[wire spec|wire specs]] that will create an instance of our controller and setup the _showPrefs method using the wire factory.
+
+```javascript
+// Create our controller
+myController: {
+	
+	// Shortcut create syntax
+	create: 'my/Controller',
+	
+	// Set some properties, including the _showPrefs function
+	properties: {
+		
+		// Whoah! Use the wire factory with the defer option to inject
+		// a function that will launch the User Prefs area using
+		// another wire spec!
+		_showPrefs: { wire: { spec: 'my/specs/prefs-spec', defer: true } }
+		
+		// ... other properties
+	}
+}
+```
+
+Now, when the user clicks/selects User Prefs, the controller's `_showPrefs()` method will be called, and will wire the prefsContext into existence.
 
 ## prototype
 
