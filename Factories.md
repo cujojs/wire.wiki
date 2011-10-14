@@ -107,6 +107,7 @@ childContext: {
 	// By default, defer === false
 	wire: 'my/child/spec'
 }
+```
 
 ### Why is childContext a Promise?
 
@@ -142,6 +143,7 @@ myController: {
 		// ... more properties
 	}
 }
+```
 
 When myController is wired, it's `startPrefs` property will be a function, that, when called, will wire the `my/specs/preferences` spec into a child context, and will return a (CommonJS Promises/A compliant) promise, which will resolve to the child context once wiring has finished.
 
