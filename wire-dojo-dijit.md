@@ -117,7 +117,7 @@ placeAt
 
 The `placeAt` feature allows you to use place Dijits created using wire.js into the DOM, just like using `dijit/_Widget.placeAt()`.
 
-## Examples
+### Examples
 
 ```javascript
 {
