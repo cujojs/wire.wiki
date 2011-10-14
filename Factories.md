@@ -77,6 +77,79 @@ myComponent: {
 
 ## wire
 
+The wire prototype provides a way of creating [[child contexts|contexts]].  This allows you to modularize your [[wire specs|wire-specs]], so that they can be mixed and matched.  It also allows you to modularize your application by wiring sections of your application into existence when needed, and destroying them once they are no longer needed.
+
+The `defer` option (see below) provides an especially powerful mechanism for modularizing applications.
+
+### Syntax
+
+```javascript
+// childContext will be a promise for the wired child context
+childContext: {
+	// Wire a my/child/spec as a child context of the current context
+	wire: {
+		// This is the module ID of the spec to be wired
+		spec: 'my/child/spec',
+		
+		// Wire the child immediately
+		defer: false /* default */
+	}
+}
+
+### Short Syntax
+
+```javascript
+// childContext will be a promise for the wired child context
+childContext: {
+	// Wire a my/child/spec as a child context of the current context
+	// This is the module ID of the spec to be wired
+	// By default, defer === false
+	wire: 'my/child/spec'
+}
+
+### Why is childContext a Promise?
+
+Due to the [[parent-child relationship between contexts|contexts]], a child cannot finish until its parent has finished wiring.  When using the wire factory, the *current* context is the parent.  Since it is *currently* being wired, it has not finished (obviously!), and the child context created by the wire factory cannot finish.  So the wire factory returns a promise for the child context.
+
+So, to use components in the child context from the parent, you must wait for the promise to resolve.  The promise is a [CommonJS Promises/A](http://wiki.commonjs.org/wiki/Promises/A "Promises/A - CommonJS Spec Wiki") compliant promise, so you can use its then() method:
+
+```javascript
+childContext.then(function(wiredChildContext) {
+	wiredChildContext.componetFromChildSpec.doSomething();
+});
+```
+
+### defer Option
+
+Instead of wiring a child context immediately, the `defer` option allows you to inject a *function* that, when called, will wire the child context.
+
+For example, you might choose to create a wire spec for the user preferences area of your application.  You might use the `defer` option to inject a function into a controller:
+
+```javascript
+myController: {
+	// Load my/Controller and create an instance
+	create: 'my/Controller',
+	
+	// Inject properties
+	properties: {
+		startPrefs: {
+			wire: {
+				spec: 'my/specs/preferences',
+				defer: true
+			}
+		}
+		// ... more properties
+	}
+}
+
+When myController is wired, it's `startPrefs` property will be a function, that, when called, will wire the `my/specs/preferences` spec into a child context, and will return a (CommonJS Promises/A compliant) promise, which will resolve to the child context once wiring has finished.
+
+The child context will have a `destroy()` method that can be used to destroy the child, and thus your app's preferences area.
+
+The `startPrefs` function can be called any number of times, and each time it will wire a new child context.
+
+*Examples coming soon*
+
 ## prototype
 
 The prototype factory begets a new component from an existing component, using the Javascript prototype chain.  This is useful when you want to create several similar components.  You can create a base component, configure it, then beget several components from the base, and specialize their configuration as needed.
