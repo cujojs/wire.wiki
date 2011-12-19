@@ -328,4 +328,4 @@ myReferenceData: {
 	}
 }
 ```
-
+It is also worth noting that if you have a large config object that does not have any references, you should also use the `literal` factory. In older browsers (IE7) this can shave off upto 7000ms in parsing time (depending on the object size).
