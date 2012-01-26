@@ -47,3 +47,6 @@ Wire.js is an [[Inversion of Control|IOC]] (IOC) Container for Javascript.  It t
 * wire/dojo/pubsub - dojo.publish/subscribe integration
 * [[wire/dojo/store]] - dojo/store integration
 * [[wire/dojo/data]] - dojo/data legacy datastore integration
+
+## jQuery plugins
+* [[wire/jquery/dom]] - jQuery DOM selector integration
