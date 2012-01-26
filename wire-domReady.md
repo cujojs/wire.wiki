@@ -1,0 +1,3 @@
+The `wire/domReady` module can be used by wire plugins that need to hook into DOM Ready.  Plugins can depend on `wire/domReady` instead of some loader or library-specific DOM Ready implementation, and `wire/domReady` will do the work of detecting what DOM Ready mechanism is available.
+
+To use it, simply add `wire/domReady` to your wire plugin's dependencies.  For example, see the [wire/dom plugin](https://github.com/cujojs/wire/blob/master/wire/domReady.js)

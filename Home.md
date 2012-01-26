@@ -23,16 +23,18 @@ Wire.js is an [[Inversion of Control|IOC]] (IOC) Container for Javascript.  It t
   * AMD loader configuration
   * As a module
   * As an AMD loader plugin
+* [[Dealing with DOMReady|domready]]
 * In a non-AMD environment
 
 ## Plugins
 * What can they do?
 * [[Anatomy of a plugin|Plugin format]]
 * [[Plugin API]]
+* [[Using wire/domReady|wire-domReady]]
 
 ## Core plugins
 * [[wire/debug]] - debugging your wire specs
-* [[wire/dom]] - DOM node injection and other DOM integration
+* [[wire/dom]] - basic DOM node injection and other DOM integration
 * [[wire/aop]] - decorators, mixins, and pointcut-based aspects and advice
 
 ## Sizzle plugins
