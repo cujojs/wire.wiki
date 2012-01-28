@@ -1,5 +1,4 @@
-wire/dojo/store
----------------
+# wire/dojo/store
 
 The `wire/dojo/store` plugin uses wire.js's [[JSON-reference-like|references]] syntax to provide an easy way to create and inject [Dojo's JsonRest](http://dojotoolkit.org/reference-guide/dojo/store/JsonRest.html) stores.  You can also directly inject the results doing a `get()` or `query()` on a store--either waiting for the concrete results, or injecting the promise that JsonRest returns.
 
