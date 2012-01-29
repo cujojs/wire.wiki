@@ -12,9 +12,51 @@ The `wire/dojo/events` plugin provides integration with [dojo.connect](http://do
 }
 ```
 
-## Simple Example
+## connect Facet
 
-*More coming soon*
+### Syntax
+
+To make a connection from `component1.onEvent` to `component2.handleEvent`, the general form is:
+
+```javascript
+component1: {
+	create: ...
+	...
+},
+component2: {
+	create: ...
+	...
+	connect: {
+		// Immediately after component1.onEvent is called, component2.handleEvent
+		// will be called with the same params.
+		component1: {
+			onEvent: 'handleEvent'
+		}
+	}	
+}
+```
+
+Or, you can choose to create the connection in the other direction.  The following is equivalent:
+
+```javascript
+component1: {
+	create: ...
+	...
+	connect: {
+		// Immediately after component1.onEvent is called, component2.handleEvent
+		// will be called with the same params.
+		onEvent: {
+			component1: 'handleEvent'
+		}
+	}	
+},
+component2: {
+	create: ...
+	...
+}
+```
+
+## Simple Example
 
 ```javascript
 {
