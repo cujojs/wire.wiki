@@ -18,7 +18,7 @@ All of this is done *non-invasively*--the components themselves don't need to us
 
 ## subscribe Facet
 
-Setup a subscription to a topic.
+Setup subscriptions to topics.
 
 ### Syntax
 
@@ -41,7 +41,7 @@ component1: {
 
 ## publish Facet
 
-Cause a topic to be published with the return value of an existing method.
+Cause topics to be published with the return values of an existing methods.
 
 ### Syntax
 

@@ -18,6 +18,8 @@ All of this is done *non-invasively*--the components themselves don't need to us
 
 ## connect Facet
 
+Setup connections between components.
+
 ### Syntax
 
 To make a connection from `component1.onEvent` to `component2.handleEvent`, the general form is:
