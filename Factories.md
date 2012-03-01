@@ -130,7 +130,7 @@ childContext.then(function(wiredChildContext) {
 
 ### waitParent Option
 
-**NOTE** The `waitParent` and `defer` options are mutually exclusive.  If both are set to true, `defer` will win.
+**NOTE:** The `waitParent` and `defer` options are mutually exclusive.  If both are set to true, `defer` will win.
 
 When the wire factory creates a child context, it will allow the child to begin wiring as soon as possible, while still maintaining guarantees about parent/child references.  However, the child may not finish until after the parent (See "Why is childContext a Promise", above).
 
@@ -138,7 +138,7 @@ Sometimes you may need to guarantee that the child will not even start wiring un
 
 ### defer Option
 
-**NOTE** The `waitParent` and `defer` options are mutually exclusive.  If both are set to true, `defer` will win.
+**NOTE:** The `waitParent` and `defer` options are mutually exclusive.  If both are set to true, `defer` will win.
 
 Instead of wiring a child context immediately, the `defer` option allows you to inject a *function* that, when called, will wire the child context.
 
