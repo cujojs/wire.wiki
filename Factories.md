@@ -90,9 +90,16 @@ childContext: {
 	wire: {
 		// This is the module ID of the spec to be wired
 		spec: 'my/child/spec',
+
+		// Note that defer and waitParent are mutually exclusive.
+		// If both are set to true, defer will win.
 		
 		// Wire the child immediately
-		defer: false /* default */
+		defer: false /* default is false */
+
+		// If true, don't allow the child to begin wiring until after the parent
+		// has fully completed.
+		waitParent: false /* default is false */
 	}
 }
 ```
@@ -121,7 +128,17 @@ childContext.then(function(wiredChildContext) {
 });
 ```
 
+### waitParent Option
+
+**NOTE** The `waitParent` and `defer` options are mutually exclusive.  If both are set to true, `defer` will win.
+
+When the wire factory creates a child context, it will allow the child to begin wiring as soon as possible, while still maintaining guarantees about parent/child references.  However, the child may not finish until after the parent (See "Why is childContext a Promise", above).
+
+Sometimes you may need to guarantee that the child will not even start wiring until after the parent has fully completed.  For example, you may need for some components in the parent to do some startup work, such as setting up application security options, before any of the components in the child are even created.  In those situations, set `waitParent: true`, and child wiring will be guaranteed not to start until after the parent has fully finished wiring.
+
 ### defer Option
+
+**NOTE** The `waitParent` and `defer` options are mutually exclusive.  If both are set to true, `defer` will win.
 
 Instead of wiring a child context immediately, the `defer` option allows you to inject a *function* that, when called, will wire the child context.
 
