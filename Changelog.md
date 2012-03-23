@@ -9,8 +9,8 @@ Many of the new features are not fully documented on the wiki, but there are exa
 ### Browser/AMD:
 
 1. `git clone https://github.com/cujojs/wire`
-1. `git checkout '0.8.0-rc1'`
-1. `cd wire; git submodule init && git submodule update`
+1. `cd wire; git checkout '0.8.0-rc1'`
+1. `git submodule init && git submodule update`
 
 Or:
 
