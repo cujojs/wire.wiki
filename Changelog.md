@@ -37,47 +37,47 @@ Or:
   * **NOTE:** This is a stopgap feature for forcing wire to wait for situations that are outside of it's knowledge or control.  *It will likely be removed in a future version in favor of a more fine-grained approach*
 * Reorganized directory structure that simplifies AMD package config.  Example:
 
-    ```javascript
-    packages: [
-        { name: 'wire', location: 'path/to/wire', main: 'wire' }
-        // other packages...
-    ]
-    ```
+```javascript
+packages: [
+    { name: 'wire', location: 'path/to/wire', main: 'wire' }
+    // other packages...
+]
+```
 
 ## New wire/dom/render plugin
 
 * Provides `render` factory that renders simple HTML templates from wire specs, for situations where you don't need a full-blown templating engine.
 
-    ```javascript
-    myNode: {
-        render: {
-            // HTML template. This must resolve to text, so we can use an AMD
-            // text! plugin to load text
-            template: { module: 'text!my/template.html' },
-            // or a plain string
-            // template: '<h1>${title}</h1><h2>${subtitle}</h2>',
-            // or a $ref to anything that resolves to a string
-            // template: { $ref: 'myTemplate' }
+```javascript
+myNode: {
+    render: {
+        // HTML template. This must resolve to text, so we can use an AMD
+        // text! plugin to load text
+        template: { module: 'text!my/template.html' },
+        // or a plain string
+        // template: '<h1>${title}</h1><h2>${subtitle}</h2>',
+        // or a $ref to anything that resolves to a string
+        // template: { $ref: 'myTemplate' }
 
-            // CSS can be added via any AMD css loading technique, such as the
-            // css! plugin.  Again, $refs work here, too.
-            css: { module: 'css!my/layout.css' },
+        // CSS can be added via any AMD css loading technique, such as the
+        // css! plugin.  Again, $refs work here, too.
+        css: { module: 'css!my/layout.css' },
 
-            // The template can contain placeholders that will be replaced
-            // with this data.  For example, the placeholder ${title} will be
-            // replaced by the value of the title property, etc.
-            replace: { title: 'Cool stuff', subtitle: 'Simple templating' }
-            // The data can be any standard wire construct, like a create, module,
-            // $ref, etc.  For example, you could take advantage of an AMD
-            // i18n! plugin to inject localized strings into the template
-            // replace: { module: 'i18n!my/localizedStrings' }
-        }
-
-        // See wire/dom/render insert info below
-        // insert it into the dom
-        insert: { at: { $ref: 'dom.first!.container' } }
+        // The template can contain placeholders that will be replaced
+        // with this data.  For example, the placeholder ${title} will be
+        // replaced by the value of the title property, etc.
+        replace: { title: 'Cool stuff', subtitle: 'Simple templating' }
+        // The data can be any standard wire construct, like a create, module,
+        // $ref, etc.  For example, you could take advantage of an AMD
+        // i18n! plugin to inject localized strings into the template
+        // replace: { module: 'i18n!my/localizedStrings' }
     }
-    ```
+
+    // See wire/dom/render insert info below
+    // insert it into the dom
+    insert: { at: { $ref: 'dom.first!.container' } }
+}
+```
 
 ## wire/dom, wire/dojo/dom, wire/jquery/dom, wire/sizzle
 
@@ -100,112 +100,112 @@ Or:
 
 * Adding classes to, and removing classes from `<html>` during wiring
 
-    ```javascript
-    // <dom-plugin> can be any of the dom plugins
-    { module: '<dom-plugin>', classes: { init: 'page-initializing', ready: 'page-ready' } }
-    ```
+```javascript
+// <dom-plugin> can be any of the dom plugins
+{ module: '<dom-plugin>', classes: { init: 'page-initializing', ready: 'page-ready' } }
+```
 
 * Injecting a reference to the dom.all/query! and dom.first! functions into components so that those components can be written to be more portable across javascript libraries/frameworks.
 
-    ```javascript
-    myComponent: {
-        create: 'my/Component',
-        properties: {
-            // Inject a reference to a dom selector function without
-            // it having to know what the underlying implementation is.  This
-            // could be native querySelectorAll, dojo.query, jQuery, sizzle, etc.
-            _querySelectorAll: { $ref: 'dom.all!' },
+```javascript
+myComponent: {
+    create: 'my/Component',
+    properties: {
+        // Inject a reference to a dom selector function without
+        // it having to know what the underlying implementation is.  This
+        // could be native querySelectorAll, dojo.query, jQuery, sizzle, etc.
+        _querySelectorAll: { $ref: 'dom.all!' },
 
-            // Works with dom! and dom.first! too
-            _querySelector: { $ref: 'dom.first!' },
+        // Works with dom! and dom.first! too
+        _querySelector: { $ref: 'dom.first!' },
 
-            _byId: { $ref: 'dom!' }
-        }
+        _byId: { $ref: 'dom!' }
     }
+}
 
-    // myComponent can now do:
-    var people = this._querySelectorAll('.person');
+// myComponent can now do:
+var people = this._querySelectorAll('.person');
 
-    var firstPerson = this._querySelector('.person');
+var firstPerson = this._querySelector('.person');
 
-    var personById = this._byId('Bob');
-    ```
+var personById = this._byId('Bob');
+```
 
 * All dom plugins provide an `insert` facet that allows inserting nodes into the dom.  Combine with wire/dom/render for templating directly from wire specs.
 
-    ```javascript
-    myNode: {
-        // Create a node using wire/dom/render.  See above.
-        render: {
-            // ...
-        }
-
-        // Insert into the DOM.  The format is:
-        // position: refNode
-        // position can be "at", "first", "last", "before", or "after"
-        // refNode can be a $ref to any other node
-        insert: {
-            // "at" inserts myNode as the only child, removing any existing children
-            // Any dom $ref will work here, as long as it resolves to a single node.
-            at: { $ref: 'dom!anotherNodeId' }
-
-            // Other examples:
-            // at: { $ref: 'dom.first!.container' }
-            // at: { $ref: 'anotherNode' }
-
-            // Insert myNode as first child of anotherNode
-            // first: { $ref: 'anotherNode' }
-
-            // Or as the last child
-            // last: { $ref: 'anotherNode' }
-
-            // Before anotherNode (i.e. previous sibling)
-            // before: { $ref: 'anotherNode' }
-
-            // After anotherNode (i.e. next sibling)
-            // after: { $ref: 'anotherNode' }
-        }
+```javascript
+myNode: {
+    // Create a node using wire/dom/render.  See above.
+    render: {
+        // ...
     }
-    ```
+
+    // Insert into the DOM.  The format is:
+    // position: refNode
+    // position can be "at", "first", "last", "before", or "after"
+    // refNode can be a $ref to any other node
+    insert: {
+        // "at" inserts myNode as the only child, removing any existing children
+        // Any dom $ref will work here, as long as it resolves to a single node.
+        at: { $ref: 'dom!anotherNodeId' }
+
+        // Other examples:
+        // at: { $ref: 'dom.first!.container' }
+        // at: { $ref: 'anotherNode' }
+
+        // Insert myNode as first child of anotherNode
+        // first: { $ref: 'anotherNode' }
+
+        // Or as the last child
+        // last: { $ref: 'anotherNode' }
+
+        // Before anotherNode (i.e. previous sibling)
+        // before: { $ref: 'anotherNode' }
+
+        // After anotherNode (i.e. next sibling)
+        // after: { $ref: 'anotherNode' }
+    }
+}
+```
 
 ## wire/aop
 
 * Easy single advices: before, on, after, afterReturning, afterThrowing
 
-    ```javascript
-    component1: {
-        create: //...
-        before: {
-            // This will call component2's doSomethingBefore method
-            // before component1's doSomething method
-            doSomething: 'component2.doSomethingBefore'
+```javascript
+component1: {
+    create: //...
+    before: {
+        // This will call component2's doSomethingBefore method
+        // before component1's doSomething method
+        doSomething: 'component2.doSomethingBefore'
 
-            // Can add multiple methods here
-            doSomethingElse: 'component2.doSomethingElseBefore'
-        }
-
-        // Similarly for other advice types
-        afterReturning: {
-            // component2.doSomethingAfterReturning will be invoked after
-            // component1.doSomething returns (but not if it throws, see
-            // afterThrowing below)
-            doSomething: 'component2.doSomethingAfterReturning'
-        },
-
-        afterThrowing: {
-            // component2.handleError will be invoked after component1.doSomething,
-            // but only if it throws.
-            doSomething: 'component2.handleError'
-        },
-
-        after: {
-            // component2.alwaysDoSomethingAfter will be invoked after
-            // component1.doSomething regardless of whether it returns normally
-            // or throw.
-            doSomething: 'component2.alwaysDoSomethingAfter'
-        }
+        // Can add multiple methods here
+        doSomethingElse: 'component2.doSomethingElseBefore'
     }
-    ```
+
+    // Similarly for other advice types
+    afterReturning: {
+        // component2.doSomethingAfterReturning will be invoked after
+        // component1.doSomething returns (but not if it throws, see
+        // afterThrowing below)
+        doSomething: 'component2.doSomethingAfterReturning'
+    },
+
+    afterThrowing: {
+        // component2.handleError will be invoked after component1.doSomething,
+        // but only if it throws.
+        doSomething: 'component2.handleError'
+    },
+
+    after: {
+        // component2.alwaysDoSomethingAfter will be invoked after
+        // component1.doSomething regardless of whether it returns normally
+        // or throw.
+        doSomething: 'component2.alwaysDoSomethingAfter'
+    }
+}
+```
 
   * Meant for simple, single advices.  More complex aspects, advice, or connections can still use:
       * wire/aop's aspect weaving
@@ -214,42 +214,42 @@ Or:
 
 * AOP on promises via single advice types: afterResolving, afterRejecting, and afterPromise (a.k.a. "always")
 
-    ```javascript
-    component1: {
-        create: //...
-        afterResolving: {
-            // This will call component2.doSomethingAfterResolving when
-            // the promise returned by component1.doSomethingAsync resolves
-            doSomethingAsync: 'component2.doSomethingAfterResolving'
+```javascript
+component1: {
+    create: //...
+    afterResolving: {
+        // This will call component2.doSomethingAfterResolving when
+        // the promise returned by component1.doSomethingAsync resolves
+        doSomethingAsync: 'component2.doSomethingAfterResolving'
 
-            // Can add multiple methods here
-            doSomethingElseAsync: 'component2.doSomethingElseAfterResolving'
-        }
-
-        // Similarly for afterRejecting
-        afterRejecting: {
-            // component2.doSomethingAfterRejecting will be invoked when
-            // the promise returned by component1.doSomethingAsync rejects
-            doSomethingAsync: 'component2.doSomethingAfterRejecting'
-        },
-
-        afterPromise: {
-            // component2.doSomethingAfterRejecting will be invoked when
-            // the promise returned by component1.doSomethingAsync either
-            // resolves or rejects
-            doSomethingAsync: 'component2.doSomethingAfterRejecting'
-        }
+        // Can add multiple methods here
+        doSomethingElseAsync: 'component2.doSomethingElseAfterResolving'
     }
-    ```
+
+    // Similarly for afterRejecting
+    afterRejecting: {
+        // component2.doSomethingAfterRejecting will be invoked when
+        // the promise returned by component1.doSomethingAsync rejects
+        doSomethingAsync: 'component2.doSomethingAfterRejecting'
+    },
+
+    afterPromise: {
+        // component2.doSomethingAfterRejecting will be invoked when
+        // the promise returned by component1.doSomethingAsync either
+        // resolves or rejects
+        doSomethingAsync: 'component2.doSomethingAfterRejecting'
+    }
+}
+```
 
 ## wire/dojo/store
 
 * The `resource!` resolver allows specifying the store's `idProperty` for data sources that don't use `id`.  This can be combined with any of the existing options, such as `query`, `get`, and `wait`.
 
-    ```javascript
-    // For example, if we have a data source uses 'name' as the primary key:
-    myStore: { $ref: 'resource!url/to/data/endpoint', idProperty: 'name' }
-    ```
+```javascript
+// For example, if we have a data source uses 'name' as the primary key:
+myStore: { $ref: 'resource!url/to/data/endpoint', idProperty: 'name' }
+```
 
 ## wire/debug
 
