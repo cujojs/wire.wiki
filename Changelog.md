@@ -84,16 +84,16 @@ myNode: {
 * All dom plugins have been standardized.  The following features are available no matter which one you use.
 * Available resolvers: dom!, dom.all!, dom.query! (synonym for dom.all!), and dom.first!
 
-    ```javascript
-    // Get a node by id
-    aNodeById: { $ref: 'dom!nodeId' },
+```javascript
+// Get a node by id
+aNodeById: { $ref: 'dom!nodeId' },
 
-    // Get a node list by query, e.g. all phone numbers for all persons
-    aNodeList: { $ref: 'dom.all!.person .phone' }
+// Get a node list by query, e.g. all phone numbers for all persons
+aNodeList: { $ref: 'dom.all!.person .phone' }
 
-    // Get the first node that matches a query, e.g. the first person's first phone number
-    theFirstNodeByQuery: { $ref: 'dom.first!.person .phone' }
-    ```
+// Get the first node that matches a query, e.g. the first person's first phone number
+theFirstNodeByQuery: { $ref: 'dom.first!.person .phone' }
+```
 
   * Note that wire/dom uses the browser's native querySelectorAll and querySelector, and so only supports dom.all/query! and dom.first! in environments where querySelectorAll and querySelector are available.
   * If you need dom.all/query! and dom.first! support in older browsers, use the framework-specific dom plugin that best fits your project: wire/dojo/dom, wire/jquery/dom, wire/sizzle.
