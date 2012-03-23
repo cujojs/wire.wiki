@@ -26,6 +26,12 @@ The following is a reference to a JsonRest store whose target is the REST endpoi
 { $ref: 'resource!url/of/jsonrest/target' }
 ```
 
+You can also specify the `idProperty` JsonRest option directly in the options:
+
+```javascript
+{ $ref: 'resource!url/of/jsonrest/target', idProperty: 'idFieldName' }
+```
+
 Using the `get` option, you can fetch a particular item by id from a REST endpoint.  If `wait` is false (the default), this will be a reference to the *promise* returned by `get()`.  If `wait` is true, this will be a reference to the *actual data item* with the specified id.
 
 ```javascript
