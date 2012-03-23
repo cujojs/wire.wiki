@@ -2,6 +2,8 @@
 
 This is Release Candidate 1 for wire.js 0.8.0.  The feature set is fairly stable, and while there won't be major changes, it's possible there will be small changes and tweaks to these features before the final release.
 
+Many of the new features are not fully documented on the wiki, but there are examples inline in the release notes.
+
 ## Getting it
 
 ### Browser/AMD:
