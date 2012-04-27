@@ -52,7 +52,7 @@ component1: {
 		// Immediately after component1.onEvent is called, component2.handleEvent
 		// will be called with the same params.
 		onEvent: {
-			component1: 'handleEvent'
+			component2: 'handleEvent'
 		}
 	}	
 },
