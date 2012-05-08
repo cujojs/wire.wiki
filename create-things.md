@@ -4,6 +4,8 @@ Wire provides a declarative, *extensible*, Domain Specific Language (DSL) for de
 
 **NOTE:** The examples use AMD module syntax, but wire also supports CommonJS module environments, such as Node and RingoJS.  In those environments, you can use equivalent CommonJS module syntax.
 
+## Simple types
+
 To "create" simple types (Strings, Numbers, Booleans, Dates, RegExps, and even Arrays), just declare them.  For example, the following simple wire spec has 3 components, each of which is a basic Javascript type:
 
 ```js
@@ -27,9 +29,10 @@ define({
 });
 ```
 
-Wire uses factories to create more complex components.  Wire includes 5
-factories, and plugins may provide additional factories.  The 5 included
-factories are:
+## More interesting components
+
+For creating instances of more sophisticated components, such as Javascript objects that have a constructor, or begetting new instances from a prototype, wire uses [[factory plugins|factories]].  Wire includes 5 factories, and other plugins may provide additional factories.  The 5 included
+are:
 
 1. `module` - loads an AMD module
 2. `create` - loads an AMD module, which should be a constructor or plain function,
@@ -40,6 +43,10 @@ factories are:
    verbatim as a component
 5. `wire` - recursively invokes wire on another wire spec.  There are several
    options, and each will be covered separately
+
+[[Full documentation on the included factories|factories]]
+
+To create a component using a factory, declare a component as an object literal and include the factory name and options as a property.
 
 ```js
 define({
