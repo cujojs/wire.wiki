@@ -41,8 +41,7 @@ are:
    Javascript prototype, begetting a new component instance from it
 4. `literal` - wire will not parse the right-hand side, but rather use it
    verbatim as a component
-5. `wire` - recursively invokes wire on another wire spec.  There are several
-   options, and each will be covered separately
+5. `wire` - recursively invokes wire on another wire spec
 
 [[Full documentation on the included factories|factories]]
 
