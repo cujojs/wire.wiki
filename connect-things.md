@@ -1,0 +1,1 @@
+Any software system or application consists of components, and those components collaborate to do the really useful stuff.  Once you've [[created some things|create-things]], you will usually want to connect them together in various ways so that they can collaborate.

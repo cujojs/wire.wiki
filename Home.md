@@ -14,6 +14,13 @@ Wire.js is an [[Inversion of Control|IOC]] (IOC) Container for Javascript.  It t
 * [[Factories]]
 * [[Facets]]
 
+## Tutorials
+
+### Things you'll do a lot
+
+* [[Create things]]
+* [[Connect things]]
+
 ## Features
 * Component lifecycle management
 * Dependency Inversion via constructor and setter Dependency Injection
