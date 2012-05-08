@@ -75,7 +75,7 @@ define({
 	    after: {
 	        // component1.alwaysDoSomethingAfter will be invoked after
 	        // component2.doSomething regardless of whether it returns normally
-	        // or throw.  The return value OR exception of component2.doSomething
+	        // or throws.  The return value OR exception of component2.doSomething
 	        // will be passed to component1.alwaysDoSomethingAfter
 	        doSomething: 'component1.alwaysDoSomethingAfter'
 	    }
