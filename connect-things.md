@@ -4,14 +4,65 @@ Similarly to [[factories]] used to [[create things]], wire uses plugin [[facets]
 
 Wire itself, plus its bundled plugins support 4 types of connections:
 
-1. Injection - The simplest type of "connection".  Inject a reference to one component into another so you can call methods on it directly
+1. Dependency Injection - The simplest type of "connection".  Inject a reference to one component into another so you can call methods on it directly
 1. DOM events - As you'd expect, when a DOM event happens, invoke a component's method(s) to handle it
-2. Javascript to Javascript "events" - When a method is called on one component, invoke a method on another component
-3. Aspect Oriented Programming (AOP) advice - When a method is called on a component, invoke a method on another component before or after it.
+2. Javascript to Javascript "events" - When a method is called on one component, automatically invoke a method on another component
+3. Aspect Oriented Programming (AOP) advice - A more advanced form of Javascript to Javascript connection.  When a method is called on a component, invoke a method on another component before or after it.
+
+Each of these type of connections can be useful in various situations, and picking what type of connection to use should be a part of designing your application architecture.
 
 ## Injection
 
 **Plugins:** None needed
+
+We may tend not to think of method calls as a type of connection between components, but it's probably the we use the most.  With wire you can inject properties into Javascript components so that they can invoke methods directly on one another:
+
+```js
+define({
+	// Create a component for my application, perhaps a datastore
+	datastore: {
+		create: //...
+	},
+
+	// Create another component, say, a controller
+	controller: {
+		create: 'my/app/Controller'
+		// Give the controller a reference to the datastore, by
+		// simply setting a property on it.
+		properties: {
+			// this controller instance will be able to reference
+			// the datastore via this._myDatastore, and can call
+			// methods on it directly
+			_myDatastore: { $ref: 'datastore' }
+		}
+	}
+});
+```
+
+Rather than setting properties, you may need to pass dependent components to a constructor when creating a component instance.  You can supply constructor parameters using the longer form of the [[create factory|factories]] and providing an array of arguments.
+
+For example, if the controller in the example above accepted a datastore via its constructor:
+
+```js
+define({
+	// Create a component for my application, perhaps a datastore
+	datastore: {
+		create: //...
+	},
+
+	// Create another component, say, a controller
+	controller: {
+		create: {
+			module: 'my/app/Controller',
+			// Give the controller a reference to the datastore, by passing
+			// it to the controller's constructor.
+			args: [
+				{ $ref: 'datastore' }
+			]
+		}
+	}
+});
+```
 
 ## DOM events
 
