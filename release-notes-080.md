@@ -32,7 +32,7 @@ Or:
 * Runs in RingoJS
   * `var wire = require('wire');`
 * Uses latest [when.js](https://github.com/cujojs/when) 1.0.4 and [aop.js](https://github.com/cujojs/aop) 0.5.3
-* [[Contexts]] now have wire-specific methods (wire(), resolve(), and destroy()) on their prototype, and [[components]] has own properties.  This provides an easy way to iterate over only components, skipping the wire-specific mathods.
+* [[Contexts]] now have wire-specific methods (wire(), resolve(), and destroy()) on their prototype, and [[components]] has own properties.  This provides an easy way to iterate over only components, skipping the wire-specific methods.
 * wire factory now has a `waitParent` option that forces the child to wait until the parent has completed before starting to wire.
   * **NOTE:** This is a stopgap feature for forcing wire to wait for situations that are outside of it's knowledge or control.  *It will likely be removed in a future version in favor of a more fine-grained approach*
 * Reorganized directory structure that simplifies AMD package config.  Example:
