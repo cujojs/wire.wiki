@@ -1,3 +1,7 @@
+### 0.8.1
+
+* Compatible with [when.js](https://github.com/cujojs/when) 1.0.x - 1.3.0
+
 # 0.8.0
 
 * See the [[full release notes|release-notes-080]] for more detail, documentation, and examples of all the new features.
