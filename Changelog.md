@@ -1,9 +1,8 @@
-
-# 0.8.1
+## 0.8.1
 
 * Compatible with [when.js](https://github.com/cujojs/when) v1.0.x - vv1.3.0
 
-# 0.8.0
+## 0.8.0
 
 * See the [[full release notes|release-notes-080]] for more detail, documentation, and examples of all the new features.
 * Node and RingoJS
@@ -12,18 +11,18 @@
 * Easier `wire/aop` single advices
 * Improved debugging with `wire/debug`
 
-# 0.7.6
+## 0.7.6
 
 * New `waitParent` option for the [wire factory](https://github.com/cujojs/wire/wiki/Factories).  When set to `true`, it guarantees a child context will not even start wiring until the encompassing parent has completed.
 * Update to [when.js](https://github.com/cujojs/when) v1.0.2
 
-# 0.7.5
+## 0.7.5
 
 * Minor fix for using wire in a non-AMD browser environment
 * Update to [when.js](https://github.com/cujojs/when) v0.10.4
 * Update to [aop.js](https://github.com/cujojs/aop) v0.5.2
 
-# 0.7.4
+## 0.7.4
 
 * `wire/debug` plugin now supports runtime app tracing.  Check out the [new options](https://github.com/cujojs/wire/wiki/wire-debug).
 * Fix for all known instances where wire would not notice errors that happen during wiring.
@@ -31,23 +30,23 @@
 * Update to [when.js](https://github.com/cujojs/when) v0.10.3
 * Update to [aop.js](https://github.com/cujojs/aop) v0.5.0
 
-# 0.7.3
+## 0.7.3
 
 * Updated `wire/domReady` helper to work with latest [RequireJS](https://github.com/jrburke/requirejs) `domReady!` plugin, while maintaining backward compatibility with older versions of RequireJS that use `require.ready`
 * Updates for compatibility with [curl](https://github.com/unscriptable/curl) v0.5.4 and curl `domReady!` plugin
 * `wire/debug` plugin - Simplified solution for broken/missing console in IE < 8
 
-# 0.7.2
+## 0.7.2
 
 * Updated build/optimizer support for [cram](https://github.com/unscriptable/cram) v0.2+
 
-# 0.7.1
+## 0.7.1
 
 * Improved logging in `wire/debug`, now with stack traces, and guards against missing `console` in IE.
 * Guard against null when scanning plugins
 * Update to [when.js](https://github.com/cujojs/when) v0.9.4
 
-# 0.7.0
+## 0.7.0
 
 * New [wire factory](https://github.com/cujojs/wire/wiki/Factories) (aka wire inception!) that allows wiring chains of other specs, or injecting functions for deferred wiring.  [See the docs](https://github.com/cujojs/wire/wiki/Factories)
 * [wire/dojo/dijit](https://github.com/cujojs/wire/wiki/wire-dojo-dijit) plugin:
@@ -66,7 +65,7 @@
     	* If you were using the `wire()` method of a context injected via `{ $ref: 'wire!context' }`, you can use `{ $ref: 'wire!' }` instead, which provides a direct reference to the `wire()` method itself--i.e. it injects a *function* that works just like `context.wire()`.
 	* Many plugin methods received a `wire` parameter that had several promise helper methods, such as `wire.when`, `wire.whenAll`, etc.  These are deprecated in favor of simply using [when.js](https://github.com/cujojs/when) instead, which is provided as a submodule in the support dir.
 
-# 0.6.0
+## 0.6.0
 
 * [wire/aop](https://github.com/cujojs/wire/wiki/wire-aop) plugin: AOP weaving with pointcuts, and before, after, afterReturning, afterThrowing, after (aka "afterFinally") advice using [aop.js](https://github.com/cujojs/aop)
 * Experimental optimizer/build tool support for [cram](https://github.com/unscriptable/cram). Point cram at your wire spec and let it optimize your entire app! *Docs coming soon*
@@ -76,13 +75,13 @@
     * The plugin format has changed to support new, more powerful async plugins.  See the [Plugin format wiki](https://github.com/cujojs/wire/wiki/Plugin-format) for more information
     * [wire/aop](https://github.com/cujojs/wire/wiki/wire-aop) decorator and introduction options have changed.  See the [wire/aop wiki](https://github.com/cujojs/wire/wiki/wire-aop) for more information
 
-# 0.5.2
+## 0.5.2
 
 * Fix for [wire/sizzle](https://github.com/cujojs/wire/wiki/wire-aop) plugin
 * Updated to work with [curl v0.5](https://github.com/unscriptable/curl) domReady.
 * **NOTE** wire.js v0.5.2 now requires curl.js 0.5 or later.  It will also work with any recent version of RequireJS, and with dojo 1.6 or later.
 
-# 0.5.1
+## 0.5.1
 
 * `create` factory now supports the `isConstructor` option, when `true`, forces an object instance to be created using `new`.
 * Improved debug output when using [wire/debug](https://github.com/cujojs/wire/wiki/wire-debug) plugin,
@@ -90,7 +89,7 @@
 * Automated unit tests using [Dojo DOH](http://dojotoolkit.org/reference-guide/util/doh.html), 
 * Semantic versioning
 
-# 0.5
+## 0.5
 
 * Re-engineered core: smaller, faster, and more loader-independent,
 * Can be used as either an AMD module or an AMD plugin,
