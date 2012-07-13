@@ -1,6 +1,6 @@
-### 0.8.1
+# 0.8.1
 
-* Compatible with [when.js](https://github.com/cujojs/when) 1.0.x - 1.3.0
+* Compatible with [when.js](https://github.com/cujojs/when) v1.0.x - vv1.3.0
 
 # 0.8.0
 
