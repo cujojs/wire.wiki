@@ -1,3 +1,12 @@
+## 0.9.0
+
+* See the [full release notes](https://github.com/cujojs/wire/wiki/release-notes-090) for info on getting it
+* [All new documentation](wire/blob/master/docs/TOC.md)
+* [Even more DOM support](wire/blob/master/docs/dom.md), including DOM event connections via wire/on and cloning DOM elements.
+* [Functions are first-class citizens](wire/blob/master/docs/functions.md) that can be used in very powerful ways.
+* [Transform connections](#transform-connections) use functions to transform data as it flows through connections (including DOM event connections).
+* Built on latest [cujo.js](http://cujojs.com) libs: [when](https://github.com/cujojs/when) >= 1.5.x, and [meld](https://github.com/cujojs/meld) >= 1.0.0
+
 ## 0.8.2
 
 * Compatible with [when.js](https://github.com/cujojs/when) v1.0.x - v1.4.x
